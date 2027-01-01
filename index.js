@@ -1,8 +1,6 @@
-const { log } = require('console');
 const fs = require('fs');
 const http = require('http');
-const { Logger } = require('sass');
-const URL = require('url')
+const URL = require('url');
 
 //////////////////////////////////////////////////////////////////
 //FILES
@@ -51,7 +49,7 @@ const replaceTemplate = (temp, product) => {
 }
 
 const tempOverview = fs.readFileSync(`${__dirname}/templates/template-overview.html`, 'utf-8')
-const tempСard = fs.readFileSync(`${__dirname}/templates/template-card.html`, 'utf-8')
+const tempCard = fs.readFileSync(`${__dirname}/templates/template-card.html`, 'utf-8')
 const tempProduct = fs.readFileSync(`${__dirname}/templates/template-product.html`, 'utf-8')
 const data = fs.readFileSync(`${__dirname}/dev-data/data.json`, 'utf-8')
 const dataObj = JSON.parse(data)
@@ -64,16 +62,28 @@ const server = http.createServer((req, res) => {
     if (pathname === '/' || pathname === '/overview') {
         res.writeHead(200, { 'Content-type': 'text/html' });
 
-        const cardsHtml = dataObj.map(el => replaceTemplate(tempСard, el)).join('')
+        const cardsHtml = dataObj.map(el => replaceTemplate(tempCard, el)).join('')
         const output = tempOverview.replace('{%PRODUCT_CARDS%}', cardsHtml)
 
         res.end(output);
 
         //Product page 
     } else if (pathname === '/product') {
+        const productId = typeof query.id === 'string' && query.id.trim() !== ''
+            ? Number(query.id)
+            : NaN;
+        const product = Number.isInteger(productId)
+            ? dataObj.find(item => item.id === productId)
+            : undefined;
+
+        if (!product) {
+            res.writeHead(404, { 'Content-type': 'text/html' });
+            res.end('<h1>Product not found</h1>');
+            return;
+        }
+
         res.writeHead(200, { 'Content-type': 'text/html' });
-        const product = dataObj[query.id]
-        const output=replaceTemplate(tempProduct,product)
+        const output = replaceTemplate(tempProduct, product)
         res.end(output);
 
         //Overview page 
@@ -86,10 +96,9 @@ const server = http.createServer((req, res) => {
         //Not found
     } else {
         res.writeHead(404, {
-            'Content-type': 'text/html',
-            'my-own-header': 'hello-world'
+            'Content-type': 'text/html'
         });
-        res.end('<h1>OOOO page not found</h1>');
+        res.end('<h1>Page not found</h1>');
     }
 });
 

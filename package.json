@@ -1,0 +1,13 @@
+{
+  "name": "node-farm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Node.js HTTP server that renders product pages from JSON data and HTML templates.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
