@@ -1,13 +1,38 @@
-Project name:Node Farm<br>
-👇👇👇👇👇👇👇👇<br>
-My Node Farm project is my first project in node js, in this project the data is taken from a json file and it works through an http server
+# Node Farm
 
-<h4 style='color:green'>Run the following commands to clone the project and install the required libraries:</h4>
-git clone: <a>https://github.com/SardorbekCoder07/nodeJS_First_Project.git</a><br>
-cd nodeJS_First_Project <br>
-Download the project : npm install <br>
-Open your terminal : node index.js <br>
-Reminder!!!<br>
-If you rename the index.js file, the node index.js command will not work <br>
+A small Node.js HTTP server that renders a product overview and product detail pages from JSON data and HTML templates.
 
+## Requirements
 
+- Node.js 18 or later
+- npm
+
+## Getting started
+
+Clone the repository and install the project metadata:
+
+```bash
+git clone https://github.com/SardorbekCoder07/nodeJS_First_Project.git
+cd nodeJS_First_Project
+npm install
+npm start
+```
+
+Then open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+
+## Routes
+
+- `/` or `/overview` — displays all products.
+- `/product?id=0` — displays the product with the matching numeric ID.
+- `/api` — returns the product data as JSON.
+
+Unknown routes and product IDs return a `404` response.
+
+## Project structure
+
+- `index.js` — built-in Node.js HTTP server.
+- `dev-data/data.json` — sample product data.
+- `templates/` — HTML templates used to render the pages.
+- `txt/` — text files used in the file-system learning examples.
+
+The project uses Node.js built-in modules only; no third-party runtime dependencies are required.
